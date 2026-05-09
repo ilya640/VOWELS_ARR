@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>VOWELS_ARR</title>
+</head>
+
+<body>
+    <script>
+        const vowels = {
+            'а': true,
+            'у': true,
+            'о': true,
+            'и': true,
+            'э': true,
+            'ы': true,
+            'я': true,
+            'ю': true,
+            'е': true,
+            'ё': true
+        };
+
+        const countVowelsForEach = (str) => {
+            let count = 0;
+            str.toLowerCase().split('').forEach(ch => {
+                if (vowels[ch]) count++;
+            });
+            return count;
+        };
+
+        const countVowelsFilter = (str) => {
+            return str.toLowerCase().split('').filter(ch => vowels[ch]).length;
+        };
+
+        const countVowelsReduce = (str) => {
+            return str.toLowerCase().split('').reduce((acc, ch) => acc + (vowels[ch] ? 1 : 0), 0);
+        };
+
+        const userString = prompt('Введите строку:') || '';
+        const result1 = countVowelsForEach(userString);
+        const result2 = countVowelsFilter(userString);
+        const result3 = countVowelsReduce(userString);
+
+        alert(`forEach: ${result1}\nfilter: ${result2}\nreduce: ${result3}`);
+    </script>
+</body>
+
+</html>
